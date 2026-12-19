@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图 2-39 曲柄滑块机构运动副元素尺寸扩大 - 运动仿真</title>
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --panel-bg: #ffffff;
+    --ink: #222222;
+    --accent: #c92a2a;
+    --pink-fill: #e598ad;
+    --pink-frame: #e08da4;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: 1080px;
+    background: var(--panel-bg);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2dfd7;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #fdfbf7 0%, #f4efe6 100%);
+    border-bottom: 1px solid #e6e1d6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .title-group h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c2c2c;
+    letter-spacing: 0.5px;
+  }
+
+  .title-group p {
+    font-size: 12.5px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2ddd2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .btn {
+    background: #c92a2a;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn:hover {
+    background: #a61e1e;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn.paused {
+    background: #2b8a3e;
+  }
+
+  .btn.paused:hover {
+    background: #237032;
+  }
+
+  .control-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  input[type="range"] {
+    width: 110px;
+    accent-color: #c92a2a;
+    cursor: pointer;
+  }
+
+  .canvas-wrapper {
+    width: 100%;
+    background: #faf8f4;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  svg#mechanism-svg {
+    width: 100%;
+    height: auto;
+    max-height: 74vh;
+    display: block;
+    user-select: none;
+  }
+
+  .footer-bar {
+    padding: 10px 20px;
+    background: #f7f4ed;
+    border-top: 1px solid #e6e1d6;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #555;
+  }
+
+  .readout {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: "Consolas", "Monaco", monospace;
+  }
+
+  .readout span b {
+    color: #c92a2a;
+  }
+
+  .caption {
+    font-weight: 600;
+    color: #333;
+    font-family: "Songti SC", "SimSun", serif;
+  }
+
+  .label-text {
+    font-family: "Times New Roman", "Songti SC", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 18px;
+    fill: #1a1a1a;
+  }
+
+  .label-num {
+    font-family: "Times New Roman", "Songti SC", serif;
+    font-weight: 700;
+    font-size: 17px;
+    fill: #1a1a1a;
+  }
+
+  .label-dim {
+    font-family: "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 18px;
+    fill: #c92a2a;
+  }
+
+  .panel-tag {
+    font-family: "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 700;
+    fill: #333;
+  }
+
+  .panel-desc {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    fill: #666;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">
+    <div class="title-group">
+      <h1>曲柄滑块机构运动副元素尺寸扩大</h1>
+      <p>图 2-39 运动等效性对比：(a) 原始机构 &nbsp;→&nbsp; (b) 扩大转动副 B &nbsp;→&nbsp; (c) 扩大滑块 3（尺寸 D × L）</p>
+    </div>
+
+    <div class="controls">
+      <button id="play-btn" class="btn">⏸ 暂停</button>
+      <div class="control-item">
+        <label for="speed-range">速度</label>
+        <input id="speed-range" type="range" min="0.2" max="2.5" step="0.1" value="1.0">
+        <span id="speed-val" style="width: 34px; font-family: monospace;">1.0x</span>
+      </div>
+      <div class="control-item">
+        <label for="angle-range">曲柄角</label>
+        <input id="angle-range" type="range" min="0" max="360" step="1" value="65">
+        <span id="angle-val" style="width: 38px; font-family: monospace;">65°</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-wrapper">
+    <svg id="mechanism-svg" viewBox="0 0 1020 560" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 剖面线图案 -->
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#444" stroke-width="1.4"/>
+        </pattern>
+
+        <!-- 粉色构件渐变 -->
+        <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7cdd8"/>
+          <stop offset="50%" stop-color="#e79bb0"/>
+          <stop offset="100%" stop-color="#d67c95"/>
+        </linearGradient>
+
+        <linearGradient id="pinkFrameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f3c4d1"/>
+          <stop offset="100%" stop-color="#e08da4"/>
+        </linearGradient>
+
+        <!-- 红色箭头标记 -->
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c92a2a"/>
+        </marker>
+      </defs>
+
+      <!-- 背景分区微标 -->
+      <g opacity="0.35">
+        <line x1="285" y1="20" x2="285" y2="540" stroke="#ccc" stroke-dasharray="4 6" stroke-width="1"/>
+        <line x1="515" y1="20" x2="515" y2="540" stroke="#ccc" stroke-dasharray="4 6" stroke-width="1"/>
+      </g>
+
+      <!-- ==========================================
+           面板 (a): 原始曲柄滑块机构
+           A 位于 (155, 160)
+           ========================================== -->
+      <g id="panel-a" transform="translate(155, 160)">
+        <!-- 固定导轨 4（下移至底部，包络滑块 3 的整个行程 y=85..295） -->
+        <g id="a-guide4">
+          <!-- 左侧导轨壁与剖面线 -->
+          <rect x="-42" y="85" width="20" height="210" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="-58" y="85" width="16" height="210" fill="url(#hatch)" stroke="none"/>
+          <!-- 右侧导轨壁与剖面线 -->
+          <rect x="22" y="85" width="20" height="210" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="42" y="85" width="16" height="210" fill="url(#hatch)" stroke="none"/>
+        </g>
+
+        <!-- 中心线 A-C -->
+        <line x1="0" y1="-32" x2="0" y2="305" stroke="#333" stroke-width="1.2" stroke-dasharray="14 4 2 4"/>
+
+        <!-- 固定铰链 A -->
+        <g transform="translate(0,0)">
+          <polygon points="0,0 -11,16 11,16" fill="#fff" stroke="#222" stroke-width="1.8"/>
+          <line x1="-16" y1="16" x2="16" y2="16" stroke="#222" stroke-width="2.2"/>
+          <line x1="-14" y1="16" x2="-6" y2="24" stroke="#222" stroke-width="1.3"/>
+          <line x1="-8" y1="16" x2="0" y2="24" stroke="#222" stroke-width="1.3"/>
+          <line x1="-2" y1="16" x2="6" y2="24" stroke="#222" stroke-width="1.3"/>
+          <line x1="4" y1="16" x2="12" y2="24" stroke="#222" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="3.2" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        </g>
+
+        <!-- 曲柄顺时针旋转指示箭头 -->
+        <path d="M 15 -12 A 19 19 0 1 1 6 17" fill="none" stroke="#c92a2a" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+        <!-- 曲柄 1 (AB) -->
+        <line id="a-crank" x1="0" y1="0" x2="38" y2="-18" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- 连杆 2 (BC) -->
+        <line id="a-rod" x1="38" y1="-18" x2="0" y2="190" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- 滑块 3（在导轨 4 内滑动） -->
+        <g id="a-slider">
+          <rect x="-22" y="-31" width="44" height="62" rx="3" fill="url(#pinkGrad)" stroke="#222" stroke-width="2"/>
+          <line x1="0" y1="-31" x2="0" y2="-16" stroke="#333" stroke-width="1" opacity="0.35"/>
+        </g>
+
+        <!-- 销钉 C 与 B -->
+        <circle id="a-pinC" cx="0" cy="190" r="5" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle id="a-pinB" cx="38" cy="-18" r="4.5" fill="#c92a2a" stroke="#222" stroke-width="1.5"/>
+
+        <!-- 标注文字 -->
+        <text x="-22" y="-18" class="label-num">1</text>
+        <text x="30" y="-22" class="label-text" fill="#c92a2a">B</text>
+        <text x="-24" y="-2" class="label-text">A</text>
+        <text x="10" y="88" class="label-num">2</text>
+        <text x="30" y="195" class="label-num">3</text>
+        <text x="12" y="188" class="label-text">C</text>
+        <text x="-90" y="175" class="label-text">D</text>
+        <text x="-82" y="205" class="label-num">4</text>
+
+        <text x="0" y="332" text-anchor="middle" class="panel-tag">(a)</text>
+        <text x="0" y="350" text-anchor="middle" class="panel-desc">原始机构（构件 4 导轨包络滑块 3）</text>
+      </g>
+
+      <!-- ==========================================
+           面板 (b): 扩大转动副 B
+           A 位于 (400, 160)
+           ========================================== -->
+      <g id="panel-b" transform="translate(400, 160)">
+        <!-- 固定导轨 4（同样位于底部，包络滑块 3 行程） -->
+        <g id="b-guide4">
+          <rect x="-42" y="85" width="20" height="210" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="-58" y="85" width="16" height="210" fill="url(#hatch)" stroke="none"/>
+          <rect x="22" y="85" width="20" height="210" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="42" y="85" width="16" height="210" fill="url(#hatch)" stroke="none"/>
+        </g>
+
+        <!-- 中心线 A-C -->
+        <line x1="0" y1="-115" x2="0" y2="305" stroke="#333" stroke-width="1.2" stroke-dasharray="14 4 2 4"/>
+
+        <!-- 连杆 2 (含扩大圆头，包络圆盘 1) -->
+        <path id="b-rod" d="" fill="#ffffff" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+
+        <!-- 曲柄 1 (扩大成圆盘，圆心在 B，绕 A 偏心旋转) -->
+        <g id="b-disk">
+          <circle cx="0" cy="0" r="62" fill="url(#pinkGrad)" stroke="#222" stroke-width="2"/>
+          <line x1="-62" y1="0" x2="62" y2="0" stroke="#222" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+          <line x1="0" y1="-62" x2="0" y2="62" stroke="#222" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+          <circle cx="0" cy="0" r="3" fill="#c92a2a"/>
+        </g>
+
+        <!-- 固定铰链 A -->
+        <g transform="translate(0,0)">
+          <circle cx="0" cy="0" r="11" fill="#fff" opacity="0.88"/>
+          <polygon points="0,0 -9,14 9,14" fill="#fff" stroke="#222" stroke-width="1.8"/>
+          <line x1="-14" y1="14" x2="14" y2="14" stroke="#222" stroke-width="2.2"/>
+          <line x1="-12" y1="14" x2="-4" y2="22" stroke="#222" stroke-width="1.3"/>
+          <line x1="-6" y1="14" x2="2" y2="22" stroke="#222" stroke-width="1.3"/>
+          <line x1="0" y1="14" x2="8" y2="22" stroke="#222" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        </g>
+
+        <!-- 曲柄顺时针旋转箭头 -->
+        <path d="M 12 8 A 14 14 0 1 1 -4 14" fill="none" stroke="#c92a2a" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+        <!-- 滑块 3（在底部导轨 4 内滑动） -->
+        <g id="b-slider">
+          <rect x="-22" y="-31" width="44" height="62" rx="5" fill="url(#pinkGrad)" stroke="#222" stroke-width="2"/>
+          <circle cx="0" cy="0" r="12" fill="#fff" stroke="#222" stroke-width="1.4"/>
+        </g>
+
+        <!-- 销钉 C -->
+        <circle id="b-pinC" cx="0" cy="190" r="5" fill="#fff" stroke="#222" stroke-width="2"/>
+
+        <!-- 标注文字 -->
+        <text x="-46" y="-36" class="label-num">1</text>
+        <text x="-22" y="-4" class="label-text">A</text>
+        <text id="b-label-B" x="22" y="-4" class="label-text">B</text>
+        <text x="10" y="88" class="label-num">2</text>
+        <text x="30" y="195" class="label-num">3</text>
+        <text x="12" y="188" class="label-text">C</text>
+        <text x="-90" y="175" class="label-text">D</text>
+        <text x="-82" y="205" class="label-num">4</text>
+
+        <text x="0" y="332" text-anchor="middle" class="panel-tag">(b)</text>
+        <text x="0" y="350" text-anchor="middle" class="panel-desc">扩大转动副 B（圆盘 1 与连杆大头 2）</text>
+      </g>
+
+      <!-- ==========================================
+           面板 (c): 扩大滑块 3（中空框架 D × L）
+           A 位于 (715, 180)
+           ========================================== -->
+      <g id="panel-c" transform="translate(715, 180)">
+        <!-- 固定导轨 4（左右两侧，高度为 L，固定不动） -->
+        <g id="c-guide4">
+          <!-- 左侧固定导轨 -->
+          <rect x="-176" y="-135" width="22" height="350" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="-192" y="-135" width="16" height="350" fill="url(#hatch)" stroke="none"/>
+          <!-- 右侧固定导轨 -->
+          <rect x="154" y="-135" width="22" height="350" fill="#e2e2e2" stroke="#222" stroke-width="1.6"/>
+          <rect x="176" y="-135" width="16" height="350" fill="url(#hatch)" stroke="none"/>
+        </g>
+
+        <!-- 固定导轨尺寸标注 L（静态，不随滑块移动） -->
+        <g id="c-dim-L">
+          <line x1="176" y1="-135" x2="226" y2="-135" stroke="#c92a2a" stroke-width="1.3"/>
+          <line x1="176" y1="215" x2="226" y2="215" stroke="#c92a2a" stroke-width="1.3"/>
+          <line x1="216" y1="-133" x2="216" y2="213" stroke="#c92a2a" stroke-width="1.6" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+          <text x="228" y="46" class="label-dim">L</text>
+        </g>
+
+        <!-- 中心线 A-C -->
+        <line x1="0" y1="-120" x2="0" y2="275" stroke="#333" stroke-width="1.2" stroke-dasharray="14 4 2 4"/>
+
+        <!-- 扩大滑块 3（随 C 上下平动的巨型中空框架，高 324、宽 D=308） -->
+        <g id="c-frame">
+          <path id="c-frame-path" fill="url(#pinkFrameGrad)" fill-rule="evenodd" stroke="#222" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- 尺寸标注 D（滑块 3 宽度） -->
+          <g id="c-dim-D">
+            <line x1="-154" y1="28" x2="-154" y2="54" stroke="#c92a2a" stroke-width="1.3"/>
+            <line x1="154" y1="28" x2="154" y2="54" stroke="#c92a2a" stroke-width="1.3"/>
+            <line x1="-152" y1="46" x2="152" y2="46" stroke="#c92a2a" stroke-width="1.6" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)"/>
+            <text x="0" y="68" text-anchor="middle" class="label-dim">D</text>
+          </g>
+        </g>
+
+        <!-- 连杆 2 -->
+        <path id="c-rod" d="" fill="#ffffff" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+
+        <!-- 曲柄 1 (圆盘) -->
+        <g id="c-disk">
+          <circle cx="0" cy="0" r="62" fill="url(#pinkGrad)" stroke="#222" stroke-width="2"/>
+          <line x1="-62" y1="0" x2="62" y2="0" stroke="#222" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+          <line x1="0" y1="-62" x2="0" y2="62" stroke="#222" stroke-width="1.2" stroke-dasharray="10 4 2 4"/>
+          <circle cx="0" cy="0" r="3" fill="#c92a2a"/>
+        </g>
+
+        <!-- 固定铰链 A -->
+        <g transform="translate(0,0)">
+          <circle cx="0" cy="0" r="11" fill="#fff" opacity="0.88"/>
+          <polygon points="0,0 -9,14 9,14" fill="#fff" stroke="#222" stroke-width="1.8"/>
+          <line x1="-14" y1="14" x2="14" y2="14" stroke="#222" stroke-width="2.2"/>
+          <line x1="-12" y1="14" x2="-4" y2="22" stroke="#222" stroke-width="1.3"/>
+          <line x1="-6" y1="14" x2="2" y2="22" stroke="#222" stroke-width="1.3"/>
+          <line x1="0" y1="14" x2="8" y2="22" stroke="#222" stroke-width="1.3"/>
+          <circle cx="0" cy="0" r="3" fill="#fff" stroke="#222" stroke-width="1.5"/>
+        </g>
+
+        <!-- 曲柄顺时针旋转箭头 -->
+        <path d="M 12 8 A 14 14 0 1 1 -4 14" fill="none" stroke="#c92a2a" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+        <!-- 销钉 C -->
+        <circle id="c-pinC" cx="0" cy="190" r="6" fill="#fff" stroke="#222" stroke-width="2"/>
+        <circle id="c-pinC-dot" cx="0" cy="190" r="2.2" fill="#222"/>
+
+        <!-- 标注文字 -->
+        <text x="-46" y="-36" class="label-num">1</text>
+        <text x="-24" y="-4" class="label-text">A</text>
+        <text id="c-label-B" x="22" y="-4" class="label-text">B</text>
+        <text id="c-label-2" x="12" y="60" class="label-num">2</text>
+        <text x="110" y="14" class="label-num">3</text>
+        <text x="14" y="194" class="label-text">C</text>
+        <text x="-220" y="188" class="label-text">D</text>
+        <text x="-212" y="218" class="label-num">4</text>
+
+        <text x="0" y="312" text-anchor="middle" class="panel-tag">(c)</text>
+        <text x="0" y="330" text-anchor="middle" class="panel-desc">扩大滑块 3（中空框架包络曲柄与连杆，导轨高度 L）</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="footer-bar">
+    <div class="readout">
+      <span>曲柄转角 θ: <b id="out-angle">65.0°</b></span>
+      <span>滑块位移 s: <b id="out-pos">0.0 mm</b></span>
+      <span>行程 H = 2r: <b id="out-stroke">84.0 mm</b></span>
+      <span>传动角 γ: <b id="out-gamma">78.2°</b></span>
+    </div>
+    <div class="caption">图 2-39 曲柄滑块机构运动副元素尺寸扩大</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 机构尺寸参数
+  const R = 42;       // 曲柄长度 AB
+  const L_ROD = 190;  // 连杆长度 BC
+  const R1 = 62;      // 圆盘 1 半径 (圆心在 B)
+  const R2 = 76;      // 连杆 2 扩大圆头半径 (圆心在 B)
+  const RC = 13;      // 连杆 2 下端圆头半径 (圆心在 C)
+
+  let thetaDeg = 65;
+  let isPlaying = true;
+  let speed = 1.0;
+  let lastTime = performance.now();
+
+  const playBtn = document.getElementById('play-btn');
+  const speedRange = document.getElementById('speed-range');
+  const speedVal = document.getElementById('speed-val');
+  const angleRange = document.getElementById('angle-range');
+  const angleVal = document.getElementById('angle-val');
+
+  const outAngle = document.getElementById('out-angle');
+  const outPos = document.getElementById('out-pos');
+  const outGamma = document.getElementById('out-gamma');
+
+  // (a)
+  const aCrank = document.getElementById('a-crank');
+  const aRod = document.getElementById('a-rod');
+  const aSlider = document.getElementById('a-slider');
+  const aPinB = document.getElementById('a-pinB');
+  const aPinC = document.getElementById('a-pinC');
+
+  // (b)
+  const bDisk = document.getElementById('b-disk');
+  const bRod = document.getElementById('b-rod');
+  const bSlider = document.getElementById('b-slider');
+  const bPinC = document.getElementById('b-pinC');
+  const bLabelB = document.getElementById('b-label-B');
+
+  // (c)
+  const cFrame = document.getElementById('c-frame');
+  const cFramePath = document.getElementById('c-frame-path');
+  const cDisk = document.getElementById('c-disk');
+  const cRod = document.getElementById('c-rod');
+  const cPinC = document.getElementById('c-pinC');
+  const cPinCDot = document.getElementById('c-pinC-dot');
+  const cLabelB = document.getElementById('c-label-B');
+  const cLabel2 = document.getElementById('c-label-2');
+
+  /**
+   * 生成连杆 2 的外轮廓路径（B 处大圆头 R2，C 处小圆头 RC）
+   */
+  function buildRodPath(xB, yB, xC, yC) {
+    const dx = xC - xB;
+    const dy = yC - yB;
+    const d = Math.hypot(dx, dy);
+    const alpha = Math.atan2(dy, dx);
+
+    const sinGamma = Math.min(0.98, (R2 - RC) / d);
+    const gamma = Math.asin(sinGamma);
+
+    const nLeft = alpha + Math.PI / 2 - gamma;
+    const nRight = alpha - Math.PI / 2 + gamma;
+
+    const bx1 = xB + R2 * Math.cos(nLeft);
+    const by1 = yB + R2 * Math.sin(nLeft);
+    const bx2 = xB + R2 * Math.cos(nRight);
+    const by2 = yB + R2 * Math.sin(nRight);
+
+    const cx1 = xC + RC * Math.cos(nLeft);
+    const cy1 = yC + RC * Math.sin(nLeft);
+    const cx2 = xC + RC * Math.cos(nRight);
+    const cy2 = yC + RC * Math.sin(nRight);
+
+    return [
+      `M ${bx1.toFixed(2)} ${by1.toFixed(2)}`,
+      `A ${R2} ${R2} 0 1 1 ${bx2.toFixed(2)} ${by2.toFixed(2)}`,
+      `L ${cx2.toFixed(2)} ${cy2.toFixed(2)}`,
+      `A ${RC} ${RC} 0 0 1 ${cx1.toFixed(2)} ${cy1.toFixed(2)}`,
+      `Z`
+    ].join(' ');
+  }
+
+  /**
+   * 生成 (c) 中扩大滑块 3 的中空框架路径（相对销钉 C 坐标）
+   * 外框：宽 ±154（D=308），高从 -298 到 +26（总高 324）
+   * 内腔：顶部 ±132 到 -280，向下收窄到底部 C 槽 ±18
+   */
+  function buildFramePath() {
+    const outer = `M -154 -298 L 154 -298 L 154 26 L -154 26 Z`;
+    const inner = [
+      `M -132 -280`,
+      `L 132 -280`,
+      `L 132 -180`,
+      `L 22 -12`,
+      `A 22 22 0 0 1 -22 -12`,
+      `L -132 -180`,
+      `Z`
+    ].join(' ');
+    return `${outer} ${inner}`;
+  }
+
+  cFramePath.setAttribute('d', buildFramePath());
+
+  function updateMechanism() {
+    const thetaRad = thetaDeg * Math.PI / 180;
+
+    // 曲柄销 B
+    const xB = R * Math.sin(thetaRad);
+    const yB = -R * Math.cos(thetaRad);
+
+    // 滑块销 C（对心）
+    const dx = -xB;
+    const dy = Math.sqrt(L_ROD * L_ROD - dx * dx);
+    const xC = 0;
+    const yC = yB + dy; // 范围 [148, 232]
+
+    // 更新 (a)
+    aCrank.setAttribute('x2', xB.toFixed(2));
+    aCrank.setAttribute('y2', yB.toFixed(2));
+
+    aRod.setAttribute('x1', xB.toFixed(2));
+    aRod.setAttribute('y1', yB.toFixed(2));
+    aRod.setAttribute('x2', xC.toFixed(2));
+    aRod.setAttribute('y2', yC.toFixed(2));
+
+    aSlider.setAttribute('transform', `translate(0, ${yC.toFixed(2)})`);
+    aPinB.setAttribute('cx', xB.toFixed(2));
+    aPinB.setAttribute('cy', yB.toFixed(2));
+    aPinC.setAttribute('cy', yC.toFixed(2));
+
+    // 更新 (b)
+    const abAngleDeg = Math.atan2(yB, xB) * 180 / Math.PI;
+    bDisk.setAttribute('transform', `translate(${xB.toFixed(2)}, ${yB.toFixed(2)}) rotate(${abAngleDeg.toFixed(2)})`);
+    bRod.setAttribute('d', buildRodPath(xB, yB, xC, yC));
+    bSlider.setAttribute('transform', `translate(0, ${yC.toFixed(2)})`);
+    bPinC.setAttribute('cy', yC.toFixed(2));
+    bLabelB.setAttribute('x', (xB + 14).toFixed(2));
+    bLabelB.setAttribute('y', (yB + 5).toFixed(2));
+
+    // 更新 (c)
+    cFrame.setAttribute('transform', `translate(0, ${yC.toFixed(2)})`);
+    cDisk.setAttribute('transform', `translate(${xB.toFixed(2)}, ${yB.toFixed(2)}) rotate(${abAngleDeg.toFixed(2)})`);
+    cRod.setAttribute('d', buildRodPath(xB, yB, xC, yC));
+    cPinC.setAttribute('cy', yC.toFixed(2));
+    cPinCDot.setAttribute('cy', yC.toFixed(2));
+    cLabelB.setAttribute('x', (xB + 14).toFixed(2));
+    cLabelB.setAttribute('y', (yB + 5).toFixed(2));
+
+    const midX = (xB + xC) / 2;
+    const midY = (yB + yC) / 2;
+    cLabel2.setAttribute('x', (midX + 16).toFixed(2));
+    cLabel2.setAttribute('y', (midY + 5).toFixed(2));
+
+    // 读数更新
+    const displacement = yC - (L_ROD - R);
+    const cosGamma = Math.sqrt(1 - (xB / L_ROD) * (xB / L_ROD));
+    const gammaDeg = Math.acos(Math.min(1, Math.max(-1, cosGamma))) * 180 / Math.PI;
+
+    outAngle.textContent = `${(thetaDeg % 360).toFixed(1)}°`;
+    outPos.textContent = `${displacement.toFixed(1)} mm`;
+    outGamma.textContent = `${gammaDeg.toFixed(1)}°`;
+
+    if (!isPlaying) {
+      angleRange.value = Math.round(thetaDeg % 360);
+      angleVal.textContent = `${Math.round(thetaDeg % 360)}°`;
+    }
+  }
+
+  function animate(now) {
+    const dt = (now - lastTime) / 1000;
+    lastTime = now;
+
+    if (isPlaying) {
+      thetaDeg = (thetaDeg + 68 * speed * dt) % 360;
+      angleRange.value = Math.round(thetaDeg);
+      angleVal.textContent = `${Math.round(thetaDeg)}°`;
+      updateMechanism();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  playBtn.addEventListener('click', () => {
+    isPlaying = !isPlaying;
+    if (isPlaying) {
+      playBtn.textContent = '⏸ 暂停';
+      playBtn.classList.remove('paused');
+    } else {
+      playBtn.textContent = '▶ 播放';
+      playBtn.classList.add('paused');
+    }
+  });
+
+  speedRange.addEventListener('input', (e) => {
+    speed = parseFloat(e.target.value);
+    speedVal.textContent = `${speed.toFixed(1)}x`;
+  });
+
+  angleRange.addEventListener('input', (e) => {
+    isPlaying = false;
+    playBtn.textContent = '▶ 播放';
+    playBtn.classList.add('paused');
+    thetaDeg = parseFloat(e.target.value);
+    angleVal.textContent = `${Math.round(thetaDeg)}°`;
+    updateMechanism();
+  });
+
+  document.getElementById('out-stroke').textContent = `${(2 * R).toFixed(1)} mm`;
+  updateMechanism();
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>

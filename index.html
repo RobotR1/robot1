@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机械原理机构运动仿真 - 首页</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --panel-bg: #ffffff;
+      --ink: #222222;
+      --accent: #c92a2a;
+      --accent-hover: #a61e1e;
+      --muted: #666666;
+      --border: #e2dfd7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--panel-bg);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4efe6 100%);
+      border-bottom: 1px solid #e6e1d6;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #2c2c2c;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .content {
+      padding: 28px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #555;
+      margin-bottom: 16px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: #faf8f4;
+      border: 1px solid #e2ddd2;
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(201, 42, 42, 0.12);
+      border-color: #e08da4;
+      background: #ffffff;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #fdecec;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: auto;
+    }
+
+    .card:hover .card-btn {
+      color: var(--accent-hover);
+    }
+
+    .footer {
+      padding: 14px 28px;
+      background: #f7f4ed;
+      border-top: 1px solid #e6e1d6;
+      text-align: center;
+      font-size: 12.5px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>机械原理 · 机构运动仿真</h1>
+      <p>点击下方卡片进入对应的交互式机构运动演示页面</p>
+    </div>
+
+    <div class="content">
+      <div class="section-title">机构模型列表</div>
+
+      <div class="card-list">
+        <!-- 图 2-39 超链接卡片 -->
+        <a href="2-39.html" class="card">
+          <div>
+            <span class="card-tag">图 2-39 · 运动副扩大</span>
+            <h2>曲柄滑块机构运动副元素尺寸扩大</h2>
+            <p>运动等效性对比：(a) 原始机构 → (b) 扩大转动副 B → (c) 扩大滑块 3（尺寸 D × L）。支持播放/暂停、调速与曲柄角度调节。</p>
+          </div>
+          <div class="card-btn">进入仿真页面 →</div>
+        </a>
+
+        <!-- 预留：以后新增其他图例可继续复制 <a class="card">...</a> 放在这里 -->
+      </div>
+    </div>
+
+    <div class="footer">
+      曲柄滑块机构运动副元素尺寸扩大 · 交互式 SVG 仿真
+    </div>
+  </div>
+
+</body>
+</html>

@@ -79,12 +79,13 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
+      align-items: start; /* 卡片不强行等高拉伸，消除空白 */
     }
 
     .card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       text-decoration: none;
       color: inherit;
       background: #faf8f4;
@@ -125,7 +126,7 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .card-btn {
@@ -135,7 +136,7 @@
       font-size: 13.5px;
       font-weight: 600;
       color: var(--accent);
-      margin-top: auto;
+      margin-top: 6px; /* 不再用 auto 推开，紧贴上方内容 */
     }
 
     .card:hover .card-btn {
@@ -161,26 +162,31 @@
     </div>
 
     <div class="content">
-      <div class="section-title">机构模型列表</div>
+      <div class="section-title">第二章 机构的结构分析</div>
 
       <div class="card-list">
+        <!-- 图 2-36 超链接卡片 -->
+        <a href="2-36.html" class="card">
+          <div>
+            <span class="card-tag">图 2-36 · 运动副变换</span>
+            <h2>曲柄摇杆机构的转动副变换为移动副</h2>
+          </div>
+          <div class="card-btn">进入仿真页面 →</div>
+        </a>
+
         <!-- 图 2-39 超链接卡片 -->
         <a href="2-39.html" class="card">
           <div>
             <span class="card-tag">图 2-39 · 运动副扩大</span>
             <h2>曲柄滑块机构运动副元素尺寸扩大</h2>
-            <p>运动等效性对比：(a) 原始机构 → (b) 扩大转动副 B → (c) 扩大滑块 3（尺寸 D × L）。支持播放/暂停、调速与曲柄角度调节。</p>
           </div>
           <div class="card-btn">进入仿真页面 →</div>
         </a>
-
-        <!-- 预留：以后新增其他图例可继续复制 <a class="card">...</a> 放在这里 -->
       </div>
     </div>
 
     <div class="footer">
-      曲柄滑块机构运动副元素尺寸扩大 · 交互式 SVG 仿真
-    </div>
+      机械原理交互动画
   </div>
 
 </body>
